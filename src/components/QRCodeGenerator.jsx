@@ -2,7 +2,9 @@ import React from 'react';
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
 
-const link = "https://qrcodegenerator.technozombie.org";
+const gitHubRepoLink = "https://github.com/TechnoZombie/qrcodegenerator";
+const domain = "https://qrcodegenerator.technozombie.org";
+
 const QRCodeGenerator = () => {
     return (
         <motion.div
@@ -13,12 +15,12 @@ const QRCodeGenerator = () => {
         >
 
             <GitHubButtonAndTechTag
-                link={link}
+                link={gitHubRepoLink}
                 techs={["javascript"]}/>
 
             <div style={{width: '100vw', height: '100vh'}}>
                 <iframe
-                    src={link}
+                    src={domain}
                     title="QRCode Generator"
                     width="100%"
                     height="100%"
