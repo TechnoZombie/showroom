@@ -90,7 +90,7 @@ describe('App', () => {
 
     expect(screen.getByTitle('Currency Converter')).toHaveAttribute(
       'src',
-      'https://technozombie.github.io/CurrencyConverter/',
+      'https://currencyconverter.technozombie.org/',
     )
     expect(screen.getByRole('button', { name: /view on github/i })).toBeInTheDocument()
     expect(screen.getByAltText('javascript badge')).toBeInTheDocument()
