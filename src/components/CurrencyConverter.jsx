@@ -2,7 +2,8 @@ import React from 'react';
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
 
-const link = "https://github.com/technozombie/CurrencyConverter";
+//const link = "https://github.com/technozombie/CurrencyConverter";
+const link = "https://currencyconverter.technozombie.org";
 const CurrencyConverter = () => {
     return (
         <motion.div
@@ -17,7 +18,7 @@ const CurrencyConverter = () => {
 
             <div style={{width: '100vw', height: '100vh'}}>
                 <iframe
-                    src="https://technozombie.github.io/CurrencyConverter/"
+                    src={link}
                     title="Currency Converter"
                     width="100%"
                     height="100%"
