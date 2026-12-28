@@ -104,6 +104,16 @@ describe('App', () => {
     expect(screen.getByAltText('javascript badge')).toBeInTheDocument()
   })
 
+  it.each([
+    ['/CurrencyConverter', 'Currency Converter'],
+    ['/QRCodeGenerator', 'QRCode Generator'],
+    ['/ChuckNorrisFacts', 'Chuck Norris: Facts.'],
+  ])('fits the embed at %s within its content area', (path, title) => {
+    renderApp(path)
+
+    expect(screen.getByTitle(title).parentElement).toHaveStyle({ width: '100%' })
+  })
+
   it('renders project galleries and markdown descriptions', () => {
     renderApp('/PixelPainterEnhanced')
 
