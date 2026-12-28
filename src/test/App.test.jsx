@@ -114,12 +114,21 @@ describe('App', () => {
     expect(screen.getByTitle(title).parentElement).toHaveStyle({ width: '100%' })
   })
 
-  it('renders project galleries and markdown descriptions', () => {
+  it('renders project galleries and markdown descriptions', async () => {
+    const fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => 'A pixel art creation tool',
+    })
+    vi.stubGlobal('fetch', fetch)
     renderApp('/PixelPainterEnhanced')
 
     expect(screen.getByAltText('Main Screen')).toBeInTheDocument()
     expect(screen.getByAltText('Color Select Menu')).toBeInTheDocument()
-    expect(screen.getByText(/pixel art creation tool/i)).toBeInTheDocument()
+    expect(await screen.findByText(/pixel art creation tool/i)).toBeInTheDocument()
+    expect(fetch).toHaveBeenCalledWith(
+      'https://raw.githubusercontent.com/TechnoZombie/PixelPainter-Enhanced/main/README.md',
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    )
   })
 
   it('marks the current sidebar destination as the active page', () => {
