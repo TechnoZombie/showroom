@@ -61,31 +61,9 @@ return raw Markdown and allow browser cross-origin requests. Relative links and
 images resolve against the README location. As with `MarkdownRenderer`, embedded
 HTML is not rendered.
 
-## 📂 Featured Projects
-
-The showroom showcases the following projects:
-
-1. **PixelPainter** - A Java-based pixel art creation tool
-2. **PixelPainter: Enhanced!** - An improved version with GUI and additional features
-3. **Simplegraphz** - A lightweight Java graphics library (fork of simple-graphics)
-4. **Currency Converter** - A web-based currency conversion tool
-5. **QR Code Generator** - A tool for generating QR codes
-6. **Chuck Norris: Facts** - A Chuck Norris facts generator
-7. **Spacenewzz** - A space news aggregator
-
-## 👨‍💻 Developer Journey
-
-This website represents the developer's journey from a different career path into software development, beginning with a full-stack bootcamp in September 2023 and progressing to professional experience as a Java backend developer by March 2024.
-
-The showroom demonstrates growth through various personal projects developed to enhance newly acquired skills, ranging from React applications to Java programs and libraries.
-
-## 📝 License
-
-[MIT License](LICENSE)
-
 ## 🔗 Links
 
 - [GitHub Repository](https://github.com/technozombie)
-- Live Demo: [TechnoZombie's Projects](https://technozombie.github.io/showroom)
+- Live Demo: [TechnoZombie's Projects](https://showroom.technozombie.org)
 
 ---
