@@ -1,8 +1,5 @@
 # TechnoZombie's Showroom
 
-![GitHub last commit](https://img.shields.io/github/last-commit/technozombie/showroom)
-![GitHub license](https://img.shields.io/github/license/technozombie/showroom)
-
 A modern, React-based showroom website showcasing projects developed by TechnoZombie during their journey as a developer.
 
 ## 📋 Overview
