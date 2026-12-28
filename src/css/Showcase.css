@@ -41,6 +41,10 @@
     line-height: 1;
 }
 
+.readme-container > h1:first-child {
+    margin-top: 0;
+}
+
 .readme-container a {
     color: inherit;
     text-decoration-color: var(--color-accent-rule);

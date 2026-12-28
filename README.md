@@ -48,6 +48,21 @@ The website consists of several key components:
 ### Utility Components
 - **ImageGallery**: Lightbox-style gallery for project screenshots
 - **MarkdownRenderer**: Renders markdown content for project descriptions
+- **RemoteMarkdownRenderer**: Fetches and renders a README from a URL
+
+To display a remote README, pass its URL to `RemoteMarkdownRenderer`:
+
+```jsx
+import RemoteMarkdownRenderer from "../utils/RemoteMarkdownRenderer.jsx";
+
+const readmeUrl = "https://github.com/owner/repository/blob/main/README.md";
+<RemoteMarkdownRenderer readmeUrl={readmeUrl} imageClassName="article-image" />
+```
+
+GitHub file links are fetched from `raw.githubusercontent.com`. Other URLs must
+return raw Markdown and allow browser cross-origin requests. Relative links and
+images resolve against the README location. As with `MarkdownRenderer`, embedded
+HTML is not rendered.
 
 ## 📂 Featured Projects
 
@@ -60,59 +75,6 @@ The showroom showcases the following projects:
 5. **QR Code Generator** - A tool for generating QR codes
 6. **Chuck Norris: Facts** - A Chuck Norris facts generator
 7. **Spacenewzz** - A space news aggregator
-
-## 🖥️ Installation and Usage
-
-### Prerequisites
-- Node.js 24.x
-- npm or yarn
-
-### Setup
-
-1. Clone the repository:
-```bash
-git clone https://github.com/technozombie/showroom.git
-```
-
-2. Navigate to the project directory:
-```bash
-cd showroom
-```
-
-3. Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
-
-4. Start the development server:
-```bash
-npm run dev
-# or
-yarn dev
-```
-
-5. The application will be available at \`http://localhost:5173\` (or another port if 5173 is in use)
-
-### Building for Production
-
-```bash
-npm run build
-# or
-yarn build
-```
-
-The production build will be available in the \`dist\` directory.
-
-### Running Tests
-
-```bash
-npm test
-npm run test:coverage
-```
-
-The coverage command enforces at least 95% statements, branches, functions, and lines in every application JavaScript and JSX file. The deployment workflow runs this coverage gate before building.
 
 ## 👨‍💻 Developer Journey
 

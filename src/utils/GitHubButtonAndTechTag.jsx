@@ -8,7 +8,8 @@ function GitHubButtonAndTechTag({link, techs}) {
         javascript: "https://img.shields.io/badge/javascript-gray?logo=javascript",
         java: "https://img.shields.io/badge/java-red?logo=java",
         react: "https://img.shields.io/badge/react-gray?logo=react",
-        vite: "https://img.shields.io/badge/vite-gray?logo=vite"
+        vite: "https://img.shields.io/badge/vite-gray?logo=vite",
+        kotlin: "https://img.shields.io/badge/kotlin-gray?logo=kotlin"
     };
 
     return (

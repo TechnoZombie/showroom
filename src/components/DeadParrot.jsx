@@ -1,11 +1,12 @@
 import React from "react";
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
-import MarkdownRenderer from "../utils/MarkdownRenderer.jsx";
-import deadParrotMarkdown from "./markdownFiles/deadParrot-markdown.js";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
+import RemoteMarkdownRenderer from "../utils/RemoteMarkdownRenderer.jsx";
 import ImageGallery from "../utils/ImageGallery.jsx";
 
 const link = "https://github.com/technozombie/deadparrot";
+const readmeUrl = "https://github.com/TechnoZombie/DeadParrot/blob/main/README.md";
 
 const DeadParrot = () => {
     return (
@@ -17,7 +18,7 @@ const DeadParrot = () => {
         >
             <GitHubButtonAndTechTag
                 link={link}
-                techs={["java"]}/>
+                techs={["java", "kotlin", "javascript"]}/>
 
             <ImageGallery
                 images={[
@@ -26,7 +27,8 @@ const DeadParrot = () => {
                     {src: "./dp/dp03.png", alt: "DeadParrot Audio probe"}
                 ]}
             />
-            <MarkdownRenderer markdownContent={deadParrotMarkdown}/>
+            <LastCommitTag link={link}/>
+            <RemoteMarkdownRenderer readmeUrl={readmeUrl}/>
 
         </motion.div>);
 };

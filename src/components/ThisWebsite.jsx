@@ -1,10 +1,11 @@
 import React from 'react';
 import {motion} from "framer-motion";
-import MarkdownRenderer from "../utils/MarkdownRenderer.jsx";
-import thisWebsiteMarkdown from "./markdownFiles/thisWebsite-markdown.js";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
+import RemoteMarkdownRenderer from "../utils/RemoteMarkdownRenderer.jsx";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
 
 const link = "https://github.com/technozombie/showroom";
+const readmeUrl = "https://github.com/TechnoZombie/showroom/blob/main/README.md";
 const ThisWebsite = () => {
 
     return (
@@ -18,8 +19,8 @@ const ThisWebsite = () => {
             <GitHubButtonAndTechTag
                 link={link}
                 techs={["react", "vite", "javascript"]}/>
-
-            <MarkdownRenderer markdownContent={thisWebsiteMarkdown}/>
+            <LastCommitTag link={link}/>
+            <RemoteMarkdownRenderer readmeUrl={readmeUrl}/>
         </motion.div>
     );
 };

@@ -3,6 +3,7 @@ import {motion} from "framer-motion";
 import simplegraphzMarkdown from "./markdownFiles/simplegraphz-markdown.js";
 import MarkdownRenderer from "../utils/MarkdownRenderer.jsx";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
 
 const link = "https://github.com/TechnoZombie/Simplegraphz"
 const Simplegraphz = () => {
@@ -17,6 +18,7 @@ const Simplegraphz = () => {
             <GitHubButtonAndTechTag
                 link={link}
                 techs={["java"]}/>
+            <LastCommitTag link={link}/>
 
             <MarkdownRenderer markdownContent={simplegraphzMarkdown}/>
         </motion.div>

@@ -6,6 +6,7 @@ import App from '../App.jsx'
 import Header from '../components/Header.jsx'
 import Button from '../components/Button.jsx'
 import GitHubButtonAndTechTag from '../utils/GitHubButtonAndTechTag.jsx'
+import LastCommitTag from '../utils/LastCommitTag.jsx'
 import ImageGallery from '../utils/ImageGallery.jsx'
 import MarkdownRenderer from '../utils/MarkdownRenderer.jsx'
 import ScrollToTop from '../utils/ScrollToTop.jsx'
@@ -25,6 +26,7 @@ describe('App', () => {
 
   afterEach(() => {
     document.body.style.overflow = ''
+    vi.unstubAllGlobals()
   })
 
   it('starts in light mode when no valid theme is saved', () => {
@@ -71,11 +73,17 @@ describe('App', () => {
     ['/PixelPainter', 'heading', 'PixelPainter'],
     ['/PixelPainterEnhanced', 'heading', /PixelPainter: Enhanced!/],
     ['/Simplegraphz', 'heading', 'SimplegraphZ!'],
-  ])('renders the page at %s', (path, role, expected) => {
+  ])('renders the page at %s', async (path, role, expected) => {
+    if (path === '/DeadParrot') {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => '# DeadParrot',
+      }))
+    }
     renderApp(path)
     const pageElement = role === 'title'
       ? screen.getByTitle(expected)
-      : screen.getByRole(role, { name: expected })
+      : await screen.findByRole(role, { name: expected })
     expect(pageElement).toBeInTheDocument()
   })
 
@@ -180,6 +188,17 @@ describe('GitHubButtonAndTechTag', () => {
       'https://img.shields.io/badge/react-gray?logo=react',
     )
     expect(screen.getByText('Unknown: unknown-tech')).toBeInTheDocument()
+    expect(screen.queryByAltText('GitHub last commit')).not.toBeInTheDocument()
+  })
+})
+
+describe('LastCommitTag', () => {
+  it('renders a centered last-commit badge independently', () => {
+    render(<LastCommitTag link="https://github.com/owner/repo/?tab=readme" />)
+
+    const lastCommit = screen.getByAltText('GitHub last commit')
+    expect(lastCommit).toHaveAttribute('src', 'https://img.shields.io/github/last-commit/owner/repo')
+    expect(lastCommit.parentElement).toHaveStyle({ display: 'flex', justifyContent: 'center' })
   })
 })
 

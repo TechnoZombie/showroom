@@ -1,6 +1,7 @@
 import React from 'react';
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
 
 const link = "https://github.com/TechnoZombie/spacenewzz";
 
@@ -16,6 +17,7 @@ const Spacenewzz = () => {
             <GitHubButtonAndTechTag
                 link={link}
                 techs={["react", "vite", "javascript"]}/>
+            <LastCommitTag link={link}/>
 
             <div style={{width: '100vw', height: '100vh'}}>
                 <iframe

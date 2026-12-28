@@ -1,8 +1,12 @@
 import React from 'react';
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
+import RemoteMarkdownRenderer from "../utils/RemoteMarkdownRenderer.jsx";
 
 const link = "https://github.com/technozombie/chuckNorrisFacts";
+const readmeUrl = "https://github.com/TechnoZombie/chuckNorrisFacts/blob/main/README.md";
+
 const ChuckNorrisFacts = () => {
     return (
         <motion.div
@@ -25,6 +29,8 @@ const ChuckNorrisFacts = () => {
                     allowFullScreen
                 ></iframe>
             </div>
+            <LastCommitTag link={link}/>
+            <RemoteMarkdownRenderer readmeUrl={readmeUrl}/>
         </motion.div>
     );
 };

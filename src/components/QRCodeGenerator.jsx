@@ -1,9 +1,12 @@
 import React from 'react';
 import {motion} from "framer-motion";
 import GitHubButtonAndTechTag from "../utils/GitHubButtonAndTechTag.jsx";
+import LastCommitTag from "../utils/LastCommitTag.jsx";
+import RemoteMarkdownRenderer from "../utils/RemoteMarkdownRenderer.jsx";
 
 const gitHubRepoLink = "https://github.com/TechnoZombie/qrcodegenerator";
 const domain = "https://qrcodegenerator.technozombie.org";
+const readmeUrl = "https://github.com/TechnoZombie/qrcodegenerator/blob/main/README.md";
 
 const QRCodeGenerator = () => {
     return (
@@ -27,6 +30,8 @@ const QRCodeGenerator = () => {
                     allowFullScreen
                 ></iframe>
             </div>
+            <LastCommitTag link={gitHubRepoLink}/>
+            <RemoteMarkdownRenderer readmeUrl={readmeUrl}/>
         </motion.div>
 
 
