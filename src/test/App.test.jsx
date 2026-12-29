@@ -10,6 +10,7 @@ import LastCommitTag from '../utils/LastCommitTag.jsx'
 import ImageGallery from '../utils/ImageGallery.jsx'
 import MarkdownRenderer from '../utils/MarkdownRenderer.jsx'
 import ScrollToTop from '../utils/ScrollToTop.jsx'
+import { countProjects } from "../components/Home.jsx"
 
 const renderApp = (path = '/') => render(
   <MemoryRouter initialEntries={[path]}>
@@ -58,14 +59,17 @@ describe('App', () => {
     renderApp()
 
     expect(screen.getByRole('heading', { name: /a collection of experiments/i })).toBeInTheDocument()
-    expect(screen.getAllByRole('link')).toHaveLength(9)
-    expect(screen.getByRole('link', { name: /deadparrot/i })).toHaveAttribute('href', '/DeadParrot')
+    expect(screen.getAllByRole('link')).toHaveLength(countProjects() + 1) // +1 for the "About me" link
+    expect(screen.getByRole('link', { name: /^01DeadParrot$/i })).toHaveAttribute('href', '/DeadParrot')
   })
 
   it.each([
     ['/About', 'heading', 'About'],
     ['/this', 'heading', "TechnoZombie's Showroom"],
     ['/DeadParrot', 'heading', /DeadParrot/],
+    ['/DeadParrotAndroidControl', 'heading', /DeadParrot Android Control/],
+    ['/RT95RemoteController', 'heading', /RT-95 Remote Controller/],
+    ['/RT95ProtocolAnalyser', 'heading', /RT-95 Protocol Analyser/],
     ['/CurrencyConverter', 'title', 'Currency Converter'],
     ['/QRCodeGenerator', 'title', 'QRCode Generator'],
     ['/ChuckNorrisFacts', 'title', 'Chuck Norris: Facts.'],
@@ -74,10 +78,17 @@ describe('App', () => {
     ['/PixelPainterEnhanced', 'heading', /PixelPainter: Enhanced!/],
     ['/Simplegraphz', 'heading', 'SimplegraphZ!'],
   ])('renders the page at %s', async (path, role, expected) => {
-    if (path === '/DeadParrot') {
+    if (path === '/DeadParrot' || path === '/DeadParrotAndroidControl' || path === '/RT95RemoteController' || path === '/RT95ProtocolAnalyser') {
+      const markdown = path === '/DeadParrotAndroidControl'
+        ? '# DeadParrot Android Control'
+        : path === '/RT95RemoteController'
+          ? '# RT-95 Remote Controller'
+          : path === '/RT95ProtocolAnalyser'
+            ? '# RT-95 Protocol Analyser'
+            : '# DeadParrot'
       vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
         ok: true,
-        text: async () => '# DeadParrot',
+        text: async () => markdown,
       }))
     }
     renderApp(path)
@@ -204,7 +215,7 @@ describe('GitHubButtonAndTechTag', () => {
 
     expect(screen.getByAltText('react badge')).toHaveAttribute(
       'src',
-      'https://img.shields.io/badge/react-gray?logo=react',
+      'https://img.shields.io/badge/react-blue?logo=react',
     )
     expect(screen.getByText('Unknown: unknown-tech')).toBeInTheDocument()
     expect(screen.queryByAltText('GitHub last commit')).not.toBeInTheDocument()

@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+
+const sanitizeSchema = {
+    ...defaultSchema,
+    attributes: {
+        ...defaultSchema.attributes,
+        div: [...defaultSchema.attributes.div, ['style', /^\s*text-align\s*:\s*center\s*;?\s*$/i]],
+    },
+};
 
 function getUrls(readmeUrl) {
     const url = new URL(readmeUrl, window.location.href);
@@ -64,6 +74,7 @@ function RemoteMarkdownRenderer({ readmeUrl, imageClassName = '' }) {
         <div className="readme-container">
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeRaw, [rehypeSanitize, sanitizeSchema]]}
                 urlTransform={(url, key) => {
                     if (url.startsWith('#')) return url;
                     try {

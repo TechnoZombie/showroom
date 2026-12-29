@@ -5,11 +5,13 @@ import {FaGithub} from "react-icons/fa";
 
 function GitHubButtonAndTechTag({link, techs}) {
     const badgeLinks = {
-        javascript: "https://img.shields.io/badge/javascript-gray?logo=javascript",
+        javascript: "https://img.shields.io/badge/javascript-yellow?logo=javascript",
         java: "https://img.shields.io/badge/java-red?logo=java",
-        react: "https://img.shields.io/badge/react-gray?logo=react",
-        vite: "https://img.shields.io/badge/vite-gray?logo=vite",
-        kotlin: "https://img.shields.io/badge/kotlin-gray?logo=kotlin"
+        react: "https://img.shields.io/badge/react-blue?logo=react",
+        vite: "https://img.shields.io/badge/vite-purple?logo=vite",
+        kotlin: "https://img.shields.io/badge/kotlin-purple?logo=kotlin",
+        python: "https://img.shields.io/badge/python-yellow?logo=python",
+        cPlusPlus: "https://img.shields.io/badge/c++-blue?logo=c%2B%2B",
     };
 
     return (

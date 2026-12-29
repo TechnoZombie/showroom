@@ -58,8 +58,9 @@ const readmeUrl = "https://github.com/owner/repository/blob/main/README.md";
 
 GitHub file links are fetched from `raw.githubusercontent.com`. Other URLs must
 return raw Markdown and allow browser cross-origin requests. Relative links and
-images resolve against the README location. As with `MarkdownRenderer`, embedded
-HTML is not rendered.
+images resolve against the README location. Embedded HTML is sanitized before
+rendering; HTML images can use width and height attributes, and centered
+`<div>` containers are supported.
 
 ## 🔗 Links
 

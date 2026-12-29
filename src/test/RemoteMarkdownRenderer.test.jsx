@@ -43,6 +43,41 @@ describe('RemoteMarkdownRenderer', () => {
     await waitFor(() => expect(screen.getByRole('link', { name: 'Details' })).toHaveAttribute('href', 'https://example.com/docs/details.md'))
   })
 
+  it('renders sanitized HTML images with relative URLs and preserves code examples', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => [
+        '<div style="text-align:center">',
+        '  <img src="images/01.png" width="50%" alt="rt95 remote control gui" onerror="alert(1)">',
+        '  <img src="images/02.png" height="120" alt="second image">',
+        '</div>',
+        '',
+        'An inline <img src="images/03.png" alt="inline image"> image.',
+        '',
+        '```html',
+        '<img src="example.png" alt="code example">',
+        '```',
+        '',
+        '<script>alert(1)</script>',
+        '<img src="javascript:alert(1)" alt="unsafe image">',
+      ].join('\n'),
+    }))
+
+    const { container } = render(<RemoteMarkdownRenderer readmeUrl="https://github.com/owner/repo/blob/main/README.md" imageClassName="article-image" />)
+    const image = await screen.findByAltText('rt95 remote control gui')
+    expect(image).toHaveAttribute('src', 'https://raw.githubusercontent.com/owner/repo/main/images/01.png')
+    expect(image).toHaveAttribute('width', '50%')
+    expect(image).toHaveClass('article-image')
+    expect(image).not.toHaveAttribute('onerror')
+    expect(image.parentElement).toHaveStyle({ textAlign: 'center' })
+    expect(screen.getByAltText('second image')).toHaveAttribute('height', '120')
+    expect(screen.getByAltText('inline image')).toHaveAttribute('src', 'https://raw.githubusercontent.com/owner/repo/main/images/03.png')
+    expect(screen.queryByAltText('code example')).not.toBeInTheDocument()
+    expect(container.querySelector('pre code')).toHaveTextContent('<img src="example.png" alt="code example">')
+    expect(container.querySelector('script')).not.toBeInTheDocument()
+    expect(screen.getByAltText('unsafe image')).not.toHaveAttribute('src', 'javascript:alert(1)')
+  })
+
   it('shows fetch and HTTP errors', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce({ ok: false, status: 404 })

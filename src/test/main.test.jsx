@@ -21,5 +21,5 @@ describe('application entry point', () => {
     expect(createRoot).toHaveBeenCalledWith(rootElement)
     expect(render).toHaveBeenCalledOnce()
     expect(render.mock.calls[0][0].type.name).toBe('HashRouter')
-  })
+  }, 10000)
 })

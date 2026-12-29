@@ -7,6 +7,9 @@ import homePageMarkdown from "./markdownFiles/homePage-markdown.js";
 
 const projects = [
     { name: "DeadParrot", link: "/DeadParrot" },
+    { name: "DeadParrot Android Control", link: "/DeadParrotAndroidControl" },
+    { name: "RT-95 Remote Controller", link: "/RT95RemoteController" },
+    { name: "Retevis RT-95 Protocol Analyser", link: "/RT95ProtocolAnalyser" },
     { name: "Currency Converter", link: "/CurrencyConverter" },
     { name: "QR Code Generator", link: "/QRCodeGenerator" },
     { name: "Chuck Norris: Facts", link: "/ChuckNorrisFacts" },
@@ -14,7 +17,12 @@ const projects = [
     { name: "PixelPainter", link: "/PixelPainter" },
     { name: "PixelPainter: Enhanced!", link: "/PixelPainterEnhanced" },
     { name: "Simplegraphz", link: "/Simplegraphz" },
+    { name: "This website", link: "/this" }
 ];
+
+export function countProjects() {
+    return projects.length;
+}
 
 const Home = () => (
     <motion.main
@@ -53,7 +61,7 @@ const Home = () => (
                     <p className="home-eyebrow">TAKE A LOOK AROUND</p>
                     <h2 id="project-index-title">Project index</h2>
                 </div>
-                <span className="project-count">08 <span>PROJECTS</span></span>
+                <span className="project-count">{countProjects()} <span>PROJECTS</span></span>
             </div>
 
             <div className="project-index-list">

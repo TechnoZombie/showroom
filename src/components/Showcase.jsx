@@ -9,9 +9,12 @@ import PixelPainterEnhanced from "./PixelPainterEnhanced.jsx";
 import Simplegraphz from "./Simplegraphz.jsx";
 import Spacenewzz from "./Spacenewzz.jsx";
 import PixelPainter from "./PixelPainter.jsx";
+import RT95RemoteController from "./RT95RemoteController.jsx";
+import RT95ProtocolAnalyser from "./RT95ProtocolAnalyser.jsx";
 import {Route, Routes} from "react-router-dom";
 import ThisWebsite from "./ThisWebsite.jsx";
 import DeadParrot from "./DeadParrot.jsx";
+import DeadParrotAndroidControl from "./DeadParrotAndroidControl.jsx";
 
 function Showcase() {
     return (
@@ -22,6 +25,9 @@ function Showcase() {
                 <Route path="/About" element={<About/>}/>
                 <Route path="/this" element={<ThisWebsite/>}/>
                 <Route path="/DeadParrot" element={<DeadParrot/>}/>
+                <Route path="/DeadParrotAndroidControl" element={<DeadParrotAndroidControl/>}/>
+                <Route path="/RT95RemoteController" element={<RT95RemoteController/>}/>
+                <Route path="/RT95ProtocolAnalyser" element={<RT95ProtocolAnalyser/>}/>
                 <Route path="/CurrencyConverter" element={<CurrencyConverter/>}/>
                 <Route path="/QRCodeGenerator" element={<QRCodeGenerator/>}/>
                 <Route path="/ChuckNorrisFacts" element={<ChuckNorrisFacts/>}/>
