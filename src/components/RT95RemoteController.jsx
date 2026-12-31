@@ -17,7 +17,7 @@ const RT95RemoteController = () => {
         >
             <GitHubButtonAndTechTag
                 link={link}
-                techs={["python"]}/>
+                techs={["python", "kotlin"]}/>
 
             <LastCommitTag link={link}/>
             <RemoteMarkdownRenderer readmeUrl={readmeUrl}/>
